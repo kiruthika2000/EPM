@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Digital Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f5;--white:#ffffff;--ink:#2E2E38;
+  --s1:#f0f0f0;--s2:#e5e5e5;--card:#ffffff;
+  --b1:rgba(46,46,56,.07);--b2:rgba(46,46,56,.14);
+  --muted:rgba(46,46,56,.52);--dim:rgba(46,46,56,.3);
+  --navy:#2E2E38;--navy2:#1a1a22;--navylt:#fffde6;
+  --coral:#FFE600;--coral2:#fffde6;--coral3:#FFE600;
+  --amber:#8a6f00;--amber2:#fffbe0;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.9rem 3rem;background:rgba(250,248,244,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--b1);}
+.nl{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--ink);text-decoration:none;}
+.nl span{color:#b8930a;}
+.nr{display:flex;gap:2rem;list-style:none;}
+.nr a{font-size:.67rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nr a:hover,.nr a.active{color:#b8930a;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;}
+.hl{display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 6rem 5.5rem;position:relative;z-index:1;background:var(--white);}
+.hr{background:var(--navy);display:flex;flex-direction:column;justify-content:center;padding:9rem 3.5rem 6rem;position:relative;overflow:hidden;}
+.hr::before{content:'';position:absolute;bottom:-15%;right:-15%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,0,.15) 0%,transparent 70%);pointer-events:none;}
+.hr::after{content:'';position:absolute;top:-10%;left:-10%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 70%);pointer-events:none;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:#9a7a00;margin-bottom:1.75rem;opacity:0;animation:up .7s ease .1s forwards;}
+.eyebrow::before{content:'';width:18px;height:1.5px;background:#9a7a00;}
+.hero-name{font-family:var(--serif);font-size:clamp(2.8rem,4.5vw,5rem);line-height:.92;font-weight:700;color:var(--ink);margin-bottom:1.4rem;opacity:0;animation:up .7s ease .25s forwards;}
+.hero-name em{font-style:italic;font-weight:300;color:#b8930a;}
+.hero-desc{font-size:.92rem;line-height:1.85;color:var(--muted);max-width:44ch;margin-bottom:2.5rem;opacity:0;animation:up .7s ease .4s forwards;}
+.hero-desc strong{color:var(--ink);font-weight:500;}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;opacity:0;animation:up .7s ease .55s forwards;}
+.btn-p{display:inline-flex;align-items:center;gap:.4rem;background:#FFE600;color:#2E2E38;padding:.82rem 1.75rem;font-size:.8rem;font-weight:500;letter-spacing:.03em;text-decoration:none;transition:all .22s;}
+.btn-p:hover{background:#e6cf00;transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,230,0,.35);}
+.btn-s{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:var(--ink);padding:.82rem 1.75rem;font-size:.8rem;font-weight:500;letter-spacing:.03em;text-decoration:none;border:1.5px solid var(--b2);transition:all .22s;}
+.btn-s:hover{border-color:#b8930a;color:#b8930a;}
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);margin-bottom:1.5rem;opacity:0;animation:fade 1s ease .75s forwards;}
+.mc{background:rgba(255,255,255,.07);padding:1.6rem 1.4rem;transition:background .2s;}
+.mc:hover{background:rgba(255,255,255,.13);}
+.mn{font-family:var(--serif);font-size:2.4rem;font-weight:700;line-height:1;margin-bottom:.25rem;color:#FFE600;}
+.ml{font-size:.62rem;color:rgba(255,255,255,.55);line-height:1.45;font-family:var(--mono);}
+
+.domain-strip{opacity:0;animation:fade 1s ease 1s forwards;}
+.ds-label{font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.65rem;}
+.ds-pills{display:flex;flex-wrap:wrap;gap:.4rem;}
+.dp{font-family:var(--mono);font-size:.57rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.65);padding:.24rem .55rem;transition:all .2s;}
+.dp:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);}
+.dp.hi{border-color:rgba(255,230,0,.55);color:#FFE600;}
+
+/* STRIP */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);background:var(--white);}
+.si{padding:2.25rem 2rem;border-right:1px solid var(--b1);transition:background .2s;}
+.si:last-child{border-right:none;}
+.si:hover{background:#fffde6;}
+.sn{font-family:var(--serif);font-size:2.7rem;font-weight:700;line-height:1;color:#2E2E38;margin-bottom:.25rem;}
+.ss{font-size:.7rem;color:var(--muted);line-height:1.5;}
+
+section{position:relative;z-index:1;}
+.con{max-width:1120px;margin:0 auto;padding:0 3.5rem;}
+.sh{display:flex;align-items:center;gap:1.25rem;margin-bottom:3.5rem;}
+.shn{font-family:var(--mono);font-size:.57rem;color:#9a7a00;letter-spacing:.14em;}
+.sht{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--ink);line-height:1;}
+.shr{flex:1;height:1.5px;background:var(--b1);margin-left:.75rem;}
+
+/* EXPERIENCE */
+.exp-sec{padding:7rem 0;background:var(--white);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);}
+.ei{display:grid;grid-template-columns:185px 1fr;gap:3.5rem;padding:2.75rem 0;border-bottom:1px solid var(--b1);opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s;}
+.ei.vis{opacity:1;transform:translateY(0);}
+.ei:last-child{border-bottom:none;}
+.eco{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:#9a7a00;margin-bottom:.3rem;}
+.edt{font-size:.68rem;color:var(--muted);margin-bottom:.55rem;}
+.ebdg{display:inline-block;font-family:var(--mono);font-size:.52rem;letter-spacing:.07em;text-transform:uppercase;color:#2E2E38;border:1px solid rgba(255,230,0,.4);padding:.14rem .48rem;background:#fffde6;}
+.er{font-family:var(--serif);font-size:1.38rem;font-weight:700;line-height:1.18;color:var(--ink);margin-bottom:.8rem;}
+.ed{font-size:.83rem;color:var(--muted);line-height:1.78;margin-bottom:1.1rem;}
+.ew{display:flex;flex-wrap:wrap;gap:.4rem;}
+.wt{font-family:var(--mono);font-size:.57rem;letter-spacing:.04em;background:#fffde6;color:#7a6000;border:1px solid rgba(255,230,0,.35);padding:.22rem .55rem;transition:all .2s;}
+.wt:hover{background:#FFE600;color:#2E2E38;}
+
+/* CAPABILITIES */
+.cap-sec{padding:7rem 0;background:var(--s1);}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--b1);}
+.cg{background:var(--white);padding:2.25rem;transition:background .2s;position:relative;overflow:hidden;}
+.cg:hover{background:#fffde6;}
+.cg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#FFE600;transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.cg:hover::after{transform:scaleX(1);}
+.cg-tag{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:#9a7a00;margin-bottom:.75rem;}
+.cg-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+.cg-desc{font-size:.76rem;color:var(--muted);line-height:1.65;}
+.cg-metric{margin-top:.9rem;padding:.48rem .72rem;background:#fffde6;font-family:var(--mono);font-size:.58rem;color:#7a6000;letter-spacing:.04em;border-left:2px solid #FFE600;}
+
+/* PROJECTS */
+.proj-sec{padding:7rem 0;background:var(--white);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--b1);}
+.pc{background:var(--white);padding:2.75rem;position:relative;overflow:hidden;opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s,background .2s;}
+.pc.vis{opacity:1;transform:translateY(0);}
+.pc:hover{background:#fffde6;}
+.pc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#2E2E38,#FFE600,transparent);}
+.pn{font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;color:var(--dim);margin-bottom:1.1rem;}
+.pt{font-family:var(--serif);font-size:1.3rem;font-weight:700;line-height:1.2;color:var(--ink);margin-bottom:.55rem;}
+.ps{font-family:var(--mono);font-size:.55rem;letter-spacing:.07em;color:#9a7a00;margin-bottom:1.2rem;}
+.pd{font-size:.82rem;color:var(--muted);line-height:1.78;margin-bottom:1.75rem;}
+.pr2{border-top:1px solid var(--b1);padding-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.rn{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1;margin-bottom:.2rem;color:#2E2E38;}
+.rl{font-size:.61rem;color:var(--dim);line-height:1.4;}
+
+/* SKILLS */
+.sk-sec{padding:7rem 0;background:var(--s1);}
+.sk-layout{display:grid;grid-template-columns:1fr 2.2fr;gap:5rem;align-items:start;}
+.sk-left{position:relative;}
+.sk-quote{font-family:var(--serif);font-size:1.45rem;font-style:italic;color:var(--ink);line-height:1.45;padding-top:1.5rem;}
+.sk-quote::before{content:'';position:absolute;top:0;left:0;width:28px;height:2px;background:#2E2E38;}
+.sk-quote cite{display:block;font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:#9a7a00;font-style:normal;margin-top:.9rem;}
+.skg{display:flex;flex-direction:column;gap:1.75rem;}
+.skgl{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;}
+.skgt{display:flex;flex-wrap:wrap;gap:.4rem;}
+.st{font-size:.77rem;padding:.31rem .76rem;background:var(--white);color:var(--muted);border:1px solid var(--b1);transition:all .2s;cursor:default;}
+.st:hover{border-color:var(--b2);color:var(--ink);}
+.st.hi{background:#fffde6;color:#2E2E38;border-color:rgba(255,230,0,.4);font-weight:500;}
+.st.hi:hover{background:#FFE600;color:#2E2E38;border-color:#FFE600;}
+.st.co{background:#2E2E38;color:#FFE600;border-color:#2E2E38;font-weight:500;}
+.st.co:hover{background:#1a1a22;color:#FFE600;}
+
+/* EDU */
+.edu-sec{padding:5rem 0;background:var(--white);border-top:1px solid var(--b1);}
+.edu-g{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--b1);}
+.ec{background:var(--white);padding:2.25rem;border-left:3px solid transparent;transition:all .2s;}
+.ec:hover{background:#fffde6;border-left-color:#2E2E38;}
+.ed2{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:.26rem;}
+.es{font-size:.75rem;color:var(--muted);margin-bottom:.8rem;}
+.er2{display:flex;gap:1.5rem;}
+.eg{font-family:var(--mono);font-size:.61rem;color:#2E2E38;letter-spacing:.08em;font-weight:500;}
+.edt2{font-family:var(--mono);font-size:.61rem;color:var(--dim);letter-spacing:.06em;}
+
+/* CONTACT */
+.ct-sec{padding:8rem 0;text-align:center;background:#2E2E38;position:relative;overflow:hidden;}
+.ct-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,0,.12) 0%,transparent 70%);pointer-events:none;}
+.ct-ey{font-family:var(--mono);font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:.75rem;position:relative;z-index:1;}
+.ct-ey::before,.ct-ey::after{content:'';display:inline-block;width:28px;height:1px;background:rgba(255,255,255,.3);}
+.ct-h{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);font-weight:700;color:#fff;line-height:1.05;margin-bottom:1rem;position:relative;z-index:1;}
+.ct-h em{font-style:italic;font-weight:300;color:#FFE600;}
+.ct-sub{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:3rem;position:relative;z-index:1;font-family:var(--mono);}
+.ct-links{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;position:relative;z-index:1;}
+.cl{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:rgba(255,255,255,.6);text-decoration:none;padding:.7rem 1.4rem;border:1px solid rgba(255,255,255,.15);transition:all .2s;}
+.cl:hover{color:#FFE600;border-color:rgba(255,230,0,.4);background:rgba(255,230,0,.08);}
+
+footer{background:#1a1a22;border-top:1px solid rgba(255,255,255,.06);padding:1.35rem 3.5rem;display:flex;justify-content:space-between;align-items:center;}
+.fn{font-family:var(--serif);font-size:.85rem;color:rgba(255,255,255,.25);font-style:italic;}
+.fr{font-family:var(--mono);font-size:.53rem;letter-spacing:.08em;color:rgba(255,255,255,.18);}
+
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:#FFE600;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nl">K<span>.</span>Venkatesan</a>
+  <ul class="nr">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hl">
+    <p class="eyebrow">Digital PM · FinTech · GenAI · 0-to-1 · New York, NY</p>
+    <h1 class="hero-name">Kiruthika<br><em>Venkatesan</em></h1>
+    <p class="hero-desc">
+      Turning ideas into <strong>new growth digital businesses</strong> — from 0-to-1 product conception through meaningful external client adoption. 5+ years launching FinTech, LegalTech, and HRTech digital products with <strong>generative AI</strong>, mobile-first experiences, and relentless user research driving every decision.
+    </p>
+    <div class="hero-cta">
+      <a href="#capabilities" class="btn-p">Product Capabilities →</a>
+      <a href="#contact" class="btn-s">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="mgrid">
+      <div class="mc"><div class="mn">84%</div><div class="ml">External client meaningful adoption · 0-to-1 digital launch</div></div>
+      <div class="mc"><div class="mn">73%</div><div class="ml">GenAI feature adoption · customer-facing product · 6 months</div></div>
+      <div class="mc"><div class="mn">44%</div><div class="ml">Client adoption improvement · unified FinTech platform launch</div></div>
+      <div class="mc"><div class="mn">100%</div><div class="ml">Client satisfaction score · GenAI-powered digital experience</div></div>
+    </div>
+    <div class="domain-strip">
+      <div class="ds-label">Domain expertise</div>
+      <div class="ds-pills">
+        <span class="dp hi">FinTech</span>
+        <span class="dp hi">LegalTech</span>
+        <span class="dp hi">HRTech</span>
+        <span class="dp hi">Generative AI</span>
+        <span class="dp hi">Mobile Products</span>
+        <span class="dp hi">0-to-1 Launch</span>
+        <span class="dp">User Research</span>
+        <span class="dp">Product Backlog</span>
+        <span class="dp">Personas</span>
+        <span class="dp">Agile</span>
+        <span class="dp">Developer Teams</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="si"><div class="sn">5+</div><div class="ss">Years launching digital products for external clients across FinTech, LegalTech, HRTech</div></div>
+  <div class="si"><div class="sn">3</div><div class="ss">New digital product concepts approved for external launch per engagement cycle</div></div>
+  <div class="si"><div class="sn">84%</div><div class="ss">Meaningful adoption rate · customer-facing GenAI digital products at global scale</div></div>
+  <div class="si"><div class="sn">4wk</div><div class="ss">Average stakeholder buy-in timeline · new growth concept to approved roadmap</div></div>
+</div>
+
+<section class="exp-sec" id="experience">
+  <div class="con">
+    <div class="sh"><span class="shn">01</span><h2 class="sht">Experience</h2><div class="shr"></div></div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">FINRA USA</div>
+        <div class="edt">May 2025 – Sep 2025</div>
+        <div class="ebdg">Contract · FinTech Platform</div>
+      </div>
+      <div>
+        <div class="er">Product Manager (Contract)<br>FinTech Digital Products & External Client Platform</div>
+        <p class="ed">Launched and iterated customer-facing digital products for external clients across a FinTech platform processing 75B+ daily transactions. Created user personas, conducted product research to inform new features, built user stories and requirements, and proactively identified new growth opportunities. Integrated generative AI capabilities with ongoing experimentation evaluating user feedback and key metrics. Managed product backlog and worked day-to-day with in-house and outsourced developer teams. Communicated findings through oral presentations, written memos, and visual decks to senior stakeholders.</p>
+        <div class="ew">
+          <span class="wt">↑34% external client adoption</span>
+          <span class="wt">84% meaningful adoption rate</span>
+          <span class="wt">73% genAI feature adoption</span>
+          <span class="wt">↓30% deployment cycle time</span>
+          <span class="wt">New growth concept approved in 6 weeks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">Cognizant</div>
+        <div class="edt">Jul 2021 – Aug 2024</div>
+        <div class="ebdg">Full-time · 3 yrs</div>
+      </div>
+      <div>
+        <div class="er">Senior Product Manager<br>Digital Product Launch & FinTech Platform</div>
+        <p class="ed">Conceived, designed, and launched new growth digital businesses for external clients across FinTech, LegalTech, and HRTech. Proactively identified market opportunities and turned ideas into customer-facing digital products — creating personas, conducting user research, and building user stories from scratch. Managed in-house and outsourced developer teams with strong agile execution. Integrated generative AI and emergent technologies. Drove continuous experimentation evaluating user feedback. Turned ideas into new growth digital businesses by pitching concepts via oral presentations and visual decks.</p>
+        <div class="ew">
+          <span class="wt">84% external client adoption · 6 months</span>
+          <span class="wt">Meaningful adoption · 12+ enterprise segments</span>
+          <span class="wt">4 releases 100% on time</span>
+          <span class="wt">38% genAI engagement lift</span>
+          <span class="wt">3 new concepts approved for launch</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">Cognizant</div>
+        <div class="edt">Jun 2020 – Jul 2021</div>
+        <div class="ebdg">Full-time · 1 yr</div>
+      </div>
+      <div>
+        <div class="er">Associate Product Manager<br>Digital Products & Customer Experience</div>
+        <p class="ed">Created personas and conducted product research to inform digital product concepts. Identified through user discovery that 43% of external customers experienced critical digital experience failures. Defined user stories and requirements. Managed product backlog with obsessive attention to detail, clarified requirements with engineering teams daily, and executed independently with minimal guidance to ship customer-facing digital products.</p>
+        <div class="ew">
+          <span class="wt">↓29% customer experience failures</span>
+          <span class="wt">↑22% product reliability</span>
+          <span class="wt">↑30% release velocity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cap-sec" id="capabilities">
+  <div class="con">
+    <div class="sh"><span class="shn">02</span><h2 class="sht">Product Capabilities</h2><div class="shr"></div></div>
+    <div class="cap-grid">
+
+      <div class="cg">
+        <div class="cg-tag">0-to-1 Launch</div>
+        <div class="cg-title">New Growth Digital Business Creation</div>
+        <div class="cg-desc">Turns ideas into successful new growth businesses — conceives product concepts, identifies market opportunities in FinTech, LegalTech, and HRTech, pitches to stakeholders via oral presentations and visual decks, and drives from ideation to external client launch.</div>
+        <div class="cg-metric">3 new concepts approved · 4-week buy-in cycle · 84% adoption</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">Generative AI</div>
+        <div class="cg-title">GenAI Integration in Customer-Facing Products</div>
+        <div class="cg-desc">Defines product requirements for generative AI features in customer-facing digital products — drives ongoing experimentation evaluating user feedback and key metrics, explores emergent AI technologies, and integrates genAI capabilities to improve user experience and adoption.</div>
+        <div class="cg-metric">73% genAI adoption · 38% engagement lift · 100% client satisfaction</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">User Research</div>
+        <div class="cg-title">Personas, Product Research & User Discovery</div>
+        <div class="cg-desc">Creates personas and conducts ongoing product research to inform concepts and new features — synthesizes input from multiple external stakeholder sources, runs user discovery sessions, evaluates usage data, and shapes longer-term product strategy through continuous market and user research.</div>
+        <div class="cg-metric">18 stakeholder cohorts · 43% friction identified · ↑40% roadmap accuracy</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">Backlog & Stories</div>
+        <div class="cg-title">Product Backlog Management & User Stories</div>
+        <div class="cg-desc">Manages product backlog with obsessive attention to detail — writes user stories and requirements, clarifies engineering requirements daily, recommends alternative approaches to business requirements, and keeps developer teams unblocked across in-house and outsourced teams.</div>
+        <div class="cg-metric">↓30% deployment cycle · ↓25% production defects · 4 releases on time</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">Developer Teams</div>
+        <div class="cg-title">Developer Team Management — In-House & Outsourced</div>
+        <div class="cg-desc">Manages developer teams in agile environments — stays agile to resolve technical challenges efficiently without getting bogged down in process, recommends alternative approaches when business requirements evolve, and energizes engineering teams around a shared product vision.</div>
+        <div class="cg-metric">100% on-time delivery · ↑30% team velocity · 4 concurrent releases</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">Experimentation</div>
+        <div class="cg-title">Continuous Experimentation & Iteration</div>
+        <div class="cg-desc">Drives ongoing experimentation and evaluates user feedback, product usage, and key metrics — applies a relentless problem-solving mindset to originate new solutions, learns quickly to apply emergent methods, and continuously improves user experience with an eye toward meaningful adoption.</div>
+        <div class="cg-metric">↑37% UX quality score · ↓33% iteration cycle · 84% return rate</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="proj-sec" id="projects">
+  <div class="con">
+    <div class="sh"><span class="shn">03</span><h2 class="sht">Key Projects</h2><div class="shr"></div></div>
+    <div class="pg">
+      <div class="pc">
+        <div class="pn">PROJECT 01 / 02</div>
+        <h3 class="pt">FinTech Digital Product Launch: 0-to-1 Concept to External Client Adoption</h3>
+        <div class="ps">18 MONTHS · LEAD PM · GenAI · PYTHON · REST APIs · MOBILE · SQL · AGILE</div>
+        <p class="pd">FinTech product teams lacked a unified customer-facing digital product — external clients had no self-service experience and adoption was fragmented. Conceived, designed, and launched from 0-to-1: created user personas, conducted market and user research, built product backlog and user stories, integrated generative AI capabilities, managed in-house and outsourced developer teams in agile sprints, and drove continuous experimentation to evaluate user feedback and key metrics.</p>
+        <div class="pr2">
+          <div><div class="rn">44%</div><div class="rl">External client adoption improvement</div></div>
+          <div><div class="rn">84%</div><div class="rl">GenAI feature adoption achieved</div></div>
+          <div><div class="rn">6mo</div><div class="rl">Product-market fit achieved</div></div>
+          <div><div class="rn">83%</div><div class="rl">Experience failure reduction</div></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pn">PROJECT 02 / 02</div>
+        <h3 class="pt">GenAI-Powered Customer Experience Platform: Continuous Experimentation & Iteration</h3>
+        <div class="ps">10 MONTHS · PM · GenAI · LLM · PYTHON · REST APIs · MOBILE · A/B TESTING</div>
+        <p class="pd">External customers lacked personalized digital experiences — product decisions were made without user research data, creating poor adoption and high churn. Created user personas and conducted product research to inform genAI feature concepts. Built KPI measurement framework evaluating user feedback and adoption. Designed genAI-powered mobile product features with obsessive attention to detail. Synthesized insights from multiple sources to prioritize roadmap.</p>
+        <div class="pr2">
+          <div><div class="rn">36%</div><div class="rl">User engagement improvement</div></div>
+          <div><div class="rn">28%</div><div class="rl">GenAI adoption improvement</div></div>
+          <div><div class="rn">33%</div><div class="rl">Customer retention improved</div></div>
+          <div><div class="rn">100%</div><div class="rl">Client satisfaction score achieved</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sk-sec" id="skills">
+  <div class="con">
+    <div class="sh"><span class="shn">04</span><h2 class="sht">Skills & Stack</h2><div class="shr"></div></div>
+    <div class="sk-layout">
+      <div class="sk-left">
+        <p class="sk-quote">
+          "From market insight to meaningful adoption — I build digital products that external clients actually use."
+          <cite>— Product Manager, 2026</cite>
+        </p>
+      </div>
+      <div class="skg">
+        <div>
+          <div class="skgl">Digital Product & Launch</div>
+          <div class="skgt">
+            <span class="st hi">0-to-1 Product Launch</span>
+            <span class="st hi">New Growth Businesses</span>
+            <span class="st hi">External Client Products</span>
+            <span class="st hi">FinTech / LegalTech / HRTech</span>
+            <span class="st hi">Product Lifecycle</span>
+            <span class="st">Meaningful Adoption</span>
+            <span class="st">Product-Market Fit</span>
+          </div>
+        </div>
+        <div>
+          <div class="skgl">Generative AI & Technology</div>
+          <div class="skgt">
+            <span class="st co">Generative AI Integration</span>
+            <span class="st co">GenAI Product Features</span>
+            <span class="st co">Mobile Product Development</span>
+            <span class="st co">LLM-Powered Products</span>
+            <span class="st">Emergent Technology</span>
+            <span class="st">Python · REST APIs · SQL</span>
+          </div>
+        </div>
+        <div>
+          <div class="skgl">Research, Backlog & Agile</div>
+          <div class="skgt">
+            <span class="st hi">Personas</span>
+            <span class="st hi">User Stories</span>
+            <span class="st hi">Product Backlog</span>
+            <span class="st hi">User Research</span>
+            <span class="st hi">Continuous Experimentation</span>
+            <span class="st">Agile Delivery</span>
+            <span class="st">Developer Team Management</span>
+            <span class="st">A/B Testing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="edu-sec">
+  <div class="con">
+    <div class="sh"><span class="shn">05</span><h2 class="sht">Education</h2><div class="shr"></div></div>
+    <div class="edu-g">
+      <div class="ec">
+        <div class="ed2">Master of Science — Information Technology</div>
+        <div class="es">University of Denver · Currently enrolled</div>
+        <div class="er2"><span class="eg">GPA 3.97 / 4.0</span><span class="edt2">Aug 2024 – May 2026</span></div>
+      </div>
+      <div class="ec">
+        <div class="ed2">Bachelor of Engineering — Computer Science</div>
+        <div class="es">Anna University</div>
+        <div class="er2"><span class="eg">GPA 3.8 / 4.0</span><span class="edt2">Aug 2017 – May 2021</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ct-sec" id="contact">
+  <div class="con">
+    <div class="ct-ey">Open to opportunities</div>
+    <h2 class="ct-h">Let's build digital products<br>that <em>clients actually love.</em></h2>
+    <p class="ct-sub">Available · Digital PM · GenAI · FinTech / LegalTech / HRTech · New York, NY</p>
+    <div class="ct-links">
+      <a href="mailto:kiruthikavenkat2704@gmail.com" class="cl">✉ &nbsp;kiruthikavenkat2704@gmail.com</a>
+      <a href="tel:+17208135590" class="cl">✆ &nbsp;(720) 813-5590</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fn">Kiruthika Venkatesan</span>
+  <span class="fr">Digital PM · GenAI · FinTech / LegalTech / HRTech · Portfolio 2026</span>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*90);});
+},{threshold:.07});
+document.querySelectorAll('.ei,.pc').forEach(el=>obs.observe(el));
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nr a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-150)cur=s.id;});
+  links.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+</script>
+</body>
+</html>
